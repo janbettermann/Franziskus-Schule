@@ -66,8 +66,38 @@
           </div>
 
           <div class="hero-visual">
-            <div class="hero-image">
-              <img src="images/Johanni%20Fest/waldorf-johanni-fest-foerderschule-11.jpg" alt="Schulgemeinschaft beim Johanni-Fest: Kinder und Erwachsene bilden mit erhobenen Händen ein Tor, durch das ein Junge im Rollstuhl fährt.">
+            <!-- Bildfolge: Die Fotos blenden nacheinander weich über (scripts.js).
+                 Jedes Foto gibt es zweimal: Hochformat 4:5 für den Desktop,
+                 Querformat 3:2 für das Handy. Ohne JavaScript bleibt das erste Bild stehen. -->
+            <div class="hero-image" data-bildfolge role="group" aria-roledescription="Bildfolge" aria-label="Fotos aus unserem Schulleben">
+              <picture class="hero-slide is-active">
+                <source media="(max-width: 900px)" srcset="images/Hero/waldorf-johanni-fest-foerderschule-11-quer.jpg">
+                <img src="images/Johanni%20Fest/waldorf-johanni-fest-foerderschule-11.jpg" alt="Schulgemeinschaft beim Johanni-Fest: Kinder und Erwachsene bilden mit erhobenen Händen ein Tor, durch das ein Junge im Rollstuhl fährt.">
+              </picture>
+              <picture class="hero-slide" aria-hidden="true">
+                <source media="(max-width: 900px)" data-srcset="images/Hero/foerderschule-rhein-sieg-tafel-quer.jpg">
+                <img data-src="images/Hero/foerderschule-rhein-sieg-tafel-hoch.jpg" alt="Ein Junge im roten Pullover schreibt mit Kreide an die Tafel. Daneben ein farbiges Tafelbild mit einem Herbstbaum.">
+              </picture>
+              <picture class="hero-slide" aria-hidden="true">
+                <source media="(max-width: 900px)" data-srcset="images/Hero/franziskus-schule-schulgebaeude-quer.jpg">
+                <img data-src="images/Hero/franziskus-schule-schulgebaeude-hoch.jpg" alt="Das Schulgebäude der Franziskus-Schule von oben: ein zweigeschossiger gelber Bau, davor der gepflasterte Schulhof. Im Hintergrund bewaldete Hänge unter blauem Himmel.">
+              </picture>
+              <picture class="hero-slide" aria-hidden="true">
+                <source media="(max-width: 900px)" data-srcset="images/Hero/foerderschule-rhein-sieg-einschulung-quer.jpg">
+                <img data-src="images/Hero/foerderschule-rhein-sieg-einschulung-hoch.jpg" alt="Einschulungsfeier: Ein Mädchen geht durch den mit Sonnenblumen geschmückten Mittelgang. Links und rechts schauen Kinder und Eltern zu.">
+              </picture>
+              <picture class="hero-slide" aria-hidden="true">
+                <source media="(max-width: 900px)" data-srcset="images/Hero/foerderschule-rhein-sieg-abschlussklasse-quer.jpg">
+                <img data-src="images/Hero/foerderschule-rhein-sieg-abschlussklasse-hoch.jpg" alt="Die Abschlussklasse steht mit zwei Lehrkräften unter einem Rosenbogen auf der Wiese vor dem Schulgebäude.">
+              </picture>
+
+              <div class="hero-controls" hidden>
+                <button type="button" class="hero-pause" aria-label="Bildwechsel anhalten">
+                  <svg class="icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="0.5" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="0.5" fill="currentColor"/></svg>
+                  <svg class="icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.2v9.6a.4.4 0 0 0 .6.35l8-4.8a.4.4 0 0 0 0-.7l-8-4.8A.4.4 0 0 0 3 1.2z" fill="currentColor"/></svg>
+                </button>
+                <span class="hero-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></span>
+              </div>
             </div>
           </div>
 
@@ -124,7 +154,7 @@
           <div class="intro-text">
             <p>Die Franziskus-Schule ist die einzige Waldorfförderschule im Rhein-Sieg-Kreis. Seit 2007 lernen bei uns Kinder und Jugendliche gemeinsam, die in anderen Schulen oft nicht den Platz finden, den sie brauchen – Kinder mit Förderbedarf in den Bereichen Lernen, Sprache, emotionale und soziale Entwicklung, geistige Entwicklung sowie körperliche und motorische Entwicklung.</p>
 
-            <p>Wir sind eine kleine Schule mit rund 100 Kindern, zwanzig Lehrkräften und einem Kollegium, das sich Zeit nimmt. Die Schule wird von Eltern und Lehrern gemeinsam getragen. Das heißt: keine anonyme Institution, sondern eine Gemeinschaft, in der jedes Kind und jede Familie einen Namen hat.</p>
+            <p>Wir sind eine kleine Schule mit zurzeit 126 Kindern, 25 Lehrkräften und einem Kollegium, das sich Zeit nimmt. Die Schule wird von Eltern und Lehrern gemeinsam getragen. Das heißt: keine anonyme Institution, sondern eine Gemeinschaft, in der jedes Kind und jede Familie einen Namen hat.</p>
 
             <a href="pages/fuer-ihr-kind.html" class="link-arrow">
               Mehr über unsere Schule
@@ -140,7 +170,7 @@
       <div class="container">
         <div class="foerder-header">
           <div class="eyebrow">Für Ihr Kind</div>
-          <h2>Fünf Förderschwerpunkte. <span class="accent">Eine Klasse.</span></h2>
+          <h2>Fünf Förderschwerpunkte. <span class="accent eigene-zeile">Eine Klasse.</span></h2>
           <p class="foerder-lead">Bei uns lernen Kinder mit sehr unterschiedlichen Voraussetzungen gemeinsam. Das ist keine pragmatische Lösung, sondern pädagogische Überzeugung: Kinder lernen voneinander am meisten, wenn sie sich in ihrer Verschiedenheit begegnen dürfen.</p>
         </div>
 
@@ -177,7 +207,7 @@
         </div>
 
         <div class="foerder-footer">
-          <p>Die Aufnahme erfolgt über ein sonderpädagogisches Gutachten und die Zuweisung durch das zuständige Schulamt. Wir begleiten Sie gerne auf diesem Weg.</p>
+          <p>Die Aufnahme erfolgt über ein sonderpädagogisches Gutachten und die Zuweisung durch das zuständige Schulamt. Gibt es bei uns einen Platz in einer passenden Klasse, laden wir Sie zu einem unverbindlichen Gespräch ein.</p>
           <a href="pages/aufnahme.html" class="link-arrow">
             Mehr zum Aufnahmeverfahren
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -197,74 +227,56 @@
 
         <div class="schultag-stations">
           <div class="station">
-            <div class="station-image">
-              <div class="placeholder">
-                <div class="placeholder-label">Foto 01</div>
-                <div class="placeholder-description">Morgenkreis — Kinder im Halbkreis, Kerzenschein, ruhige Stimmung</div>
-              </div>
-            </div>
             <div class="station-number">I.</div>
             <h3>Morgenkreis</h3>
+            <div class="station-image">
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-morgenkreis-1.jpg" alt="Kinder und Erwachsene stehen im Saal im Kreis und halten sich an den Händen. In der Mitte brennt eine Kerze neben einem Erntetisch mit Kürbissen, Körben und Getreide.">
+            </div>
             <p>Jeder Tag beginnt gemeinsam. Sprüche, Lieder, ein paar stille Minuten – ein sanfter Übergang vom Zuhause in die Schule.</p>
           </div>
 
           <div class="station">
-            <div class="station-image">
-              <div class="placeholder">
-                <div class="placeholder-label">Foto 02</div>
-                <div class="placeholder-description">Epochenunterricht — Kind bei der Arbeit am Epochenheft, Tafelbild im Hintergrund</div>
-              </div>
-            </div>
             <div class="station-number">II.</div>
             <h3>Hauptunterricht in Epochen</h3>
+            <div class="station-image">
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-hauptunterricht-1.jpg" alt="Eine Schülerin sitzt über ihr Heft gebeugt an ihrem Pult. Im Hintergrund eine Tafel mit farbiger Kreideschrift zu Wortarten und römischen Zahlen.">
+            </div>
             <p>Drei bis vier Wochen lang wird ein Thema vertieft, statt im Stundentakt zu wechseln. Mathematik, Deutsch, Geschichte, Naturkunde – in großer Konzentration, mit Zeit zum Verstehen.</p>
           </div>
 
           <div class="station">
-            <div class="station-image">
-              <div class="placeholder">
-                <div class="placeholder-label">Foto 03</div>
-                <div class="placeholder-description">Handwerk — Kinderhände beim Filzen, Weben oder Werken, warme Nahaufnahme</div>
-              </div>
-            </div>
             <div class="station-number">III.</div>
             <h3>Fachunterricht und Handwerk</h3>
+            <div class="station-image">
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-handarbeit-1.jpg" alt="Ein Kind sitzt an einem Holztisch vor einem Knäuel türkisfarbener Wolle. Eine Lehrerin hält das andere Ende einer gedrehten Kordel.">
+            </div>
             <p>Englisch, Musik, Eurythmie, Gartenbau, Handarbeit, Werken. Kinder lernen nicht nur mit dem Kopf, sondern mit Händen, Herz und Bewegung.</p>
           </div>
 
           <div class="station">
-            <div class="station-image">
-              <div class="placeholder">
-                <div class="placeholder-label">Foto 04</div>
-                <div class="placeholder-description">Mittagessen — Gedeckter Tisch, gemeinsames Essen, Alltagsszene</div>
-              </div>
-            </div>
             <div class="station-number">IV.</div>
             <h3>Mittagessen</h3>
+            <div class="station-image">
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-mittagessen-1.jpg" alt="Ein Mädchen sitzt beim Mittagessen an seinem Pult vor einem Teller Nudeln mit Gurkenscheiben. Im Hintergrund essen weitere Kinder.">
+            </div>
             <p>Gemeinsam gekocht, gemeinsam gegessen. Der Speiseplan ist saisonal und frisch – Pause und Gemeinschaft zugleich.</p>
           </div>
 
           <div class="station">
-            <div class="station-image">
-              <div class="placeholder">
-                <div class="placeholder-label">Foto 05</div>
-                <div class="placeholder-description">Therapie — Heileurythmie oder Kunsttherapie, sensibel dokumentiert</div>
-              </div>
-            </div>
             <div class="station-number">V.</div>
             <h3>Therapie und Förderung</h3>
+            <div class="station-image">
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-therapieraum-1.jpg" alt="Therapieraum mit zwei Liegen, Wolldecken und Nackenrolle. Ein weißer Vorhang trennt die beiden Plätze.">
+            </div>
             <p>Krankengymnastik, Sprachtherapie, Heileurythmie, Kunsttherapie – nicht nachmittags extra, sondern in den Schultag integriert.</p>
           </div>
 
           <div class="station">
-            <div class="station-image">
-              <div class="placeholder">
-                <div class="placeholder-label">Foto 06</div>
-                <div class="placeholder-description">Ausklang — Klasse am Ende des Tages, ruhig, Tafelbild, Abschlussgeste</div>
-              </div>
-            </div>
             <div class="station-number">VI.</div>
             <h3>Ausklang</h3>
+            <div class="station-image">
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-schulschluss-1.jpg" alt="Ein Mädchen mit Brille steht am Ende des Schultags auf dem Schulhof, hält einen Ball im Arm und winkt. Im Hintergrund die Schulgebäude und ein Kleinbus.">
+            </div>
             <p>Der Tag endet nicht mit einem Gong, sondern mit einem Abschluss in der Klasse. So geht jedes Kind ruhig nach Hause.</p>
           </div>
         </div>
@@ -283,13 +295,13 @@
       <div class="container">
         <div class="besonderheiten-header">
           <div class="eyebrow">Was uns besonders macht</div>
-          <h2>Was Sie bei uns <em>finden</em>.</h2>
+          <h2>Was Sie bei&nbsp;uns <em>finden</em>.</h2>
         </div>
 
         <div class="besonderheiten-grid">
           <div class="feature">
             <div class="feature-image">
-              <span class="todo-pill">Foto fehlt · Therapie</span>
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-therapieraum-2.jpg" alt="Therapieliege mit grüner und roter Wolldecke, Nackenrolle und gefalteten Tüchern.">
             </div>
             <div class="feature-content">
               <h3>Therapien im Haus</h3>
@@ -302,7 +314,7 @@
 
           <div class="feature">
             <div class="feature-image">
-              <span class="todo-pill">Foto fehlt · Schülerfirma</span>
+              <img src="images/Schulalltag/foerderschule-rhein-sieg-schuelerfirma-bistro-1.jpg" alt="Zwei Schülerinnen sitzen an der Kasse des Oberstufen-Bistros, vor ihnen ein Laptop und Teller mit belegten Brötchen. Im Hintergrund eine lange Tafel mit weiteren Tellern.">
             </div>
             <div class="feature-content">
               <h3>Schülerfirmen</h3>
@@ -332,7 +344,7 @@
             </div>
             <div class="feature-content">
               <h3>Eine Gemeinschaft, keine Institution</h3>
-              <p>Unsere Schule wird von Eltern und Lehrern gemeinsam getragen. Entscheidungen werden zusammen besprochen. Das macht uns langsamer, manchmal. Und verbindlicher, immer.</p>
+              <p>Unsere Schule wird von Eltern und Lehrern gemeinsam getragen. Entscheidungen werden zusammen besprochen.</p>
               <a href="pages/kontakt.html#gremien" class="link-arrow">Mehr über uns
                 <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -353,13 +365,13 @@
 
         <div class="tafelbilder-gallery">
           <div class="tafelbild tafelbild-1">
-            <img src="images/Tafelbilder/foerderschule-tafelbild-2.jpeg" alt="Tafelbild in Kreide: Vier zottelige Fabelwesen sitzen unter einem herbstlich orangefarbenen Baum an einem runden Tisch, trinken Kaffee und essen Kuchen.">
+            <img src="images/Tafelbilder/foerderschule-rhein-sieg-tafelbild-5.jpg" alt="Tafelbild in Kreide: Ein großer Igel liegt zwischen Sonnenblumen, am Himmel ein Heißluftballon.">
           </div>
           <div class="tafelbild tafelbild-2">
             <img src="images/Tafelbilder/foerderschule-rhein-sieg-tafelbild-4.jpg" alt="Tafelbild in Kreide: Eine Eule mit gelben Augen sitzt auf einem Ast zwischen herbstlich gelben Blättern.">
           </div>
           <div class="tafelbild tafelbild-3">
-            <img src="images/Tafelbilder/foerderschule-rhein-sieg-tafelbild-5.jpg" alt="Tafelbild in Kreide: Ein großer Igel liegt zwischen Sonnenblumen, am Himmel ein Heißluftballon.">
+            <img src="images/Tafelbilder/foerderschule-rhein-sieg-tafelbild-3.jpg" alt="Tafelbild in Kreide: Herbstlich bunte Bäume stehen um einen blauen Teich, darüber ein violetter Nachthimmel mit gelbem Mond.">
           </div>
           <div class="tafelbild tafelbild-4">
             <img src="images/Tafelbilder/foerderschule-tafelbild-3.jpeg" alt="Tafelbild in Kreide: Ein bärtiger Zwerg mit Pilzkorb steht auf einer Wiese, drei kleinere Zwerge tragen einen riesigen Pilz davon.">
@@ -369,7 +381,6 @@
           </div>
         </div>
 
-        <div class="todo-block">Es liegen vier weitere Tafelbild-Fotos im Archiv, die hier keinen Platz haben. Lohnt sich dafür eine eigene Tafelbilder-Galerie? Solange es die nicht gibt, führt ein Link „Alle Tafelbilder ansehen" ins Leere — er ist deshalb vorerst entfernt.</div>
       </div>
     </section>
 
@@ -412,22 +423,10 @@
         <div class="erster-wege">
           <div class="weg">
             <div class="weg-number">I.</div>
-            <h3>Zum Tag der offenen Tür</h3>
-            <p>Einmal im Jahr öffnen wir unsere Türen. Sie lernen die Schule im Alltag kennen, sprechen mit Lehrkräften und sehen, wie Unterricht bei uns aussieht.</p>
-            <div class="weg-detail">Nächster Termin</div>
-            <div class="weg-subdetail">Wird hier angekündigt</div>
-            <a href="pages/aufnahme.html" class="btn-primary">
-              Termin ansehen
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-
-          <div class="weg">
-            <div class="weg-number">II.</div>
-            <h3>Rufen Sie uns an</h3>
-            <p>Am einfachsten ist ein Gespräch. Wir nehmen uns Zeit für Ihre Fragen – ohne Formalitäten, ohne Verpflichtung.</p>
+            <h3>Rufen Sie an — oder schreiben Sie uns</h3>
+            <p>Am einfachsten ist ein Gespräch. Wir nehmen uns Zeit für Ihre Fragen – ohne Formalitäten, ohne Verpflichtung. Sie schreiben lieber? Dann per E-Mail.</p>
             <div class="weg-detail">02247 9000 151</div>
-            <div class="weg-subdetail">Mo – Fr, 7.30 – 12.30 Uhr</div>
+            <div class="weg-subdetail">Mo – Fr, 7.30 – 12.30 Uhr · <a href="mailto:aufnahme@franziskus-schule.org" style="text-decoration: underline;">aufnahme@franziskus-schule.org</a></div>
             <a href="tel:+4922479000151" class="btn-primary">
               Jetzt anrufen
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -435,13 +434,25 @@
           </div>
 
           <div class="weg">
+            <div class="weg-number">II.</div>
+            <h3>Erleben Sie einen Schultag</h3>
+            <p>Sie müssen bei uns nicht auf einen Tag der offenen Tür warten. Rufen Sie an — wir verabreden einen Termin, und Sie erleben einen ganz normalen Vormittag an unserer Schule.</p>
+            <div class="weg-detail" style="font-size: 1rem;">Jederzeit möglich</div>
+            <div class="weg-subdetail">Termin nach Absprache</div>
+            <a href="tel:+4922479000151" class="btn-primary">
+              Besuch verabreden
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="weg">
             <div class="weg-number">III.</div>
-            <h3>Schreiben Sie uns</h3>
-            <p>Wenn Ihnen schriftlicher Kontakt lieber ist, erreichen Sie uns per E-Mail oder über unser Kontaktformular.</p>
-            <div class="weg-detail" style="font-size: 1rem;">aufnahme@franziskus-schule.org</div>
-            <div class="weg-subdetail">Antwort innerhalb weniger Tage</div>
-            <a href="mailto:aufnahme@franziskus-schule.org" class="btn-primary">
-              E-Mail schreiben
+            <h3>Kommen Sie zum Herbstbasar</h3>
+            <p>Einmal im Jahr laden wir alle ein. Beim Herbstbasar lernen Sie die Schule, Eltern und Lehrkräfte ungezwungen kennen — ohne Anmeldung.</p>
+            <div class="weg-detail" style="font-size: 1rem;">Nächster Termin</div>
+            <div class="weg-subdetail">Wird hier angekündigt</div>
+            <a href="pages/schulleben.html" class="btn-primary">
+              Mehr zum Schulleben
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -462,17 +473,18 @@
               53819 Neunkirchen-Seelscheid
             </div>
             <p>Unsere Schule liegt im südlichen Bergischen Land, zwischen Siegburg und Much – ruhig, im Grünen, und doch gut erreichbar. Aus Bonn, Siegburg, Hennef, Lohmar, Overath, Much, Ruppichteroth und den umliegenden Gemeinden sind Sie in 20 bis 40 Minuten bei uns.</p>
-            <p style="font-size: 0.9375rem; color: var(--ink-muted);">Mit öffentlichen Verkehrsmitteln und per Schulbus erreichbar. Genaue Anfahrtsbeschreibung auf Anfrage.</p>
+            <p style="font-size: 0.9375rem; color: var(--ink-muted);">Sie erreichen uns auch mit Bus und Bahn oder per Schulbus. Die genaue Anfahrt finden Sie auf der <a href="pages/kontakt.html#anfahrt" style="color: var(--navy); text-decoration: underline;">Kontaktseite</a>.</p>
           </div>
 
           <div class="anfahrt-map">
-            <div class="placeholder">
-              <div class="placeholder-label">Interaktive Karte</div>
-              <div class="placeholder-description">
-                Google Maps oder OpenStreetMap mit Markierung der Schule<br><br>
-                Breite Str. 44, 53819 Neunkirchen-Seelscheid
-              </div>
-            </div>
+            <a class="karte-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Breite%20Str.%2044%2C%2053819%20Neunkirchen-Seelscheid" rel="noopener">
+              <img src="images/Karte/anfahrt-openstreetmap.jpg" alt="Kartenausschnitt von Seelscheid: Die Franziskus-Schule liegt an der Breiten Straße, die im Ortszentrum von der Zeithstraße (B 56) abzweigt." loading="lazy">
+              <span class="btn-primary karte-button">
+                Route planen
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <p class="karte-quelle">Kartendaten © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>-Mitwirkende · Der Klick öffnet den Routenplaner von Google Maps.</p>
           </div>
         </div>
       </div>
@@ -526,9 +538,9 @@
       <div class="footer-bottom">
         <div>© 2026 Franziskus-Schule Neunkirchen-Seelscheid e.V.</div>
         <div class="footer-legal">
-          <a href="pages/kontakt.html#rechtliches">Impressum</a>
-          <a href="pages/kontakt.html#rechtliches">Datenschutzerklärung</a>
-          <a href="pages/kontakt.html#rechtliches">Haftungserklärung</a>
+          <a href="pages/impressum.html">Impressum</a>
+          <a href="pages/datenschutz.html">Datenschutzerklärung</a>
+          <a href="pages/impressum.html#haftung">Haftungserklärung</a>
         </div>
       </div>
     </div>

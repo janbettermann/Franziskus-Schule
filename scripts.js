@@ -58,37 +58,135 @@
 })();
 
 
-// Karte: Zwei-Klick-Lösung.
-// Die OpenStreetMap-Karte wird erst nach ausdrücklichem Klick geladen.
-// Vorher geht keine Anfrage an openstreetmap.org — es werden also auch
-// keine IP-Adressen der Besucher übertragen. Ohne JavaScript bleibt die
-// Vorschau mit dem Routenlink stehen; die Adresse steht ohnehin daneben.
+// Hero-Bildfolge: Die Fotos im Hero blenden nacheinander weich über.
+// - Ohne JavaScript bleibt das erste Bild stehen.
+// - Wer am Gerät „Bewegung reduzieren" eingestellt hat, sieht ebenfalls nur
+//   das erste Bild — kein automatischer Wechsel, keine Bedienelemente.
+// - Der Pause-Knopf ist Pflicht für Inhalte, die sich von selbst bewegen
+//   (WCAG 2.2.2). Zusätzlich pausiert der Wechsel, wenn der Tab verdeckt
+//   ist oder der Hero aus dem Sichtfeld gescrollt wurde.
+// - Die Folgebilder werden erst nach dem Seitenaufbau geladen, eines nach
+//   dem anderen, jeweils bevor sie an der Reihe sind.
 
 (function () {
-  const karten = document.querySelectorAll('.karte[data-karte-src]');
+  const buehne = document.querySelector('[data-bildfolge]');
+  if (!buehne) return;
 
-  karten.forEach(function (karte) {
-    const knopf = karte.querySelector('.karte-laden');
-    if (!knopf) return;
+  let bilder = Array.prototype.slice.call(buehne.querySelectorAll('.hero-slide'));
+  if (bilder.length < 2) return;
 
-    knopf.addEventListener('click', function () {
-      const rahmen = document.createElement('iframe');
-      rahmen.src = karte.dataset.karteSrc;
-      rahmen.title = 'Karte: Lage der Franziskus-Schule, Breite Str. 44, Neunkirchen-Seelscheid';
-      rahmen.loading = 'lazy';
-      rahmen.setAttribute('referrerpolicy', 'no-referrer');
-      rahmen.className = 'karte-rahmen';
+  const wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (wenigBewegung.matches) return;
 
-      karte.textContent = '';
-      karte.appendChild(rahmen);
+  const STANDZEIT = 6000; // Millisekunden je Bild; das Überblenden regelt das CSS
 
-      // Pflichtangabe nach der OpenStreetMap-Lizenz (ODbL)
-      const quelle = document.createElement('p');
-      quelle.className = 'karte-quelle';
-      quelle.innerHTML = 'Kartendaten © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>-Mitwirkende';
-      karte.appendChild(quelle);
+  const steuerung = buehne.querySelector('.hero-controls');
+  const knopf = buehne.querySelector('.hero-pause');
+  let punkte = Array.prototype.slice.call(buehne.querySelectorAll('.hero-dots span'));
 
-      karte.classList.add('karte-geladen');
+  let aktuell = 0;
+  let timer = null;
+  let angehalten = false;
+  let imSichtfeld = true;
+
+  // Setzt die zurückgehaltenen Bildquellen ein und meldet, ob das Bild bereit ist
+  function laden(bild) {
+    const img = bild.querySelector('img');
+    bild.querySelectorAll('source[data-srcset]').forEach(function (quelle) {
+      quelle.srcset = quelle.dataset.srcset;
+      quelle.removeAttribute('data-srcset');
     });
+    if (img.dataset.src) {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    }
+    // Schon fertig (geladen oder endgültig fehlgeschlagen)? Dann kommt kein Ereignis mehr.
+    if (img.complete) return Promise.resolve(img.naturalWidth > 0);
+    return new Promise(function (fertig) {
+      img.addEventListener('load', function () { fertig(true); }, { once: true });
+      img.addEventListener('error', function () { fertig(false); }, { once: true });
+    });
+  }
+
+  // Lädt das nächste Bild schon im Hintergrund, damit der Wechsel nicht warten muss
+  function vorladen() {
+    if (bilder.length < 2) return;
+    laden(bilder[(aktuell + 1) % bilder.length]);
+  }
+
+  function zeigen(index) {
+    bilder.forEach(function (bild, i) {
+      const aktiv = i === index;
+      bild.classList.toggle('is-active', aktiv);
+      if (aktiv) bild.removeAttribute('aria-hidden');
+      else bild.setAttribute('aria-hidden', 'true');
+    });
+    punkte.forEach(function (punkt, i) {
+      punkt.classList.toggle('is-active', i === index);
+    });
+    aktuell = index;
+  }
+
+  function planen() {
+    clearTimeout(timer);
+    timer = null;
+    if (angehalten || !imSichtfeld || document.hidden || bilder.length < 2) return;
+    timer = setTimeout(weiter, STANDZEIT);
+  }
+
+  function weiter() {
+    const naechstes = (aktuell + 1) % bilder.length;
+    const bild = bilder[naechstes];
+    laden(bild).then(function (bereit) {
+      if (bereit) {
+        zeigen(naechstes);
+      } else {
+        // Bild lässt sich nicht laden: aus der Folge nehmen statt eine Lücke zu zeigen
+        const punkt = punkte[naechstes];
+        if (punkt) punkt.remove();
+        bild.remove();
+        bilder.splice(naechstes, 1);
+        punkte.splice(naechstes, 1);
+        if (aktuell >= bilder.length) aktuell = 0;
+      }
+      vorladen();
+      planen();
+    });
+  }
+
+  knopf.addEventListener('click', function () {
+    angehalten = !angehalten;
+    knopf.classList.toggle('is-paused', angehalten);
+    knopf.setAttribute('aria-label', angehalten ? 'Bildwechsel fortsetzen' : 'Bildwechsel anhalten');
+    planen();
   });
+
+  document.addEventListener('visibilitychange', planen);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (eintraege) {
+      imSichtfeld = eintraege[0].isIntersecting;
+      planen();
+    }, { threshold: 0.25 }).observe(buehne);
+  }
+
+  // Stellt jemand während des Besuchs auf „Bewegung reduzieren" um: sofort anhalten
+  function beiEinstellungswechsel(e) {
+    if (!e.matches) return;
+    angehalten = true;
+    clearTimeout(timer);
+    steuerung.hidden = true;
+  }
+  if (wenigBewegung.addEventListener) wenigBewegung.addEventListener('change', beiEinstellungswechsel);
+  else if (wenigBewegung.addListener) wenigBewegung.addListener(beiEinstellungswechsel);
+
+  function starten() {
+    steuerung.hidden = false;
+    vorladen();
+    planen();
+  }
+
+  // Erst loslegen, wenn die Seite fertig aufgebaut ist
+  if (document.readyState === 'complete') starten();
+  else window.addEventListener('load', starten, { once: true });
 })();
