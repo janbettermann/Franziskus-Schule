@@ -9,3 +9,6 @@ ehthumbs.db
 # Editor
 .vscode/
 *.swp
+
+# Claude Code (lokale Einstellungen und Vorschau-Server)
+.claude/
