@@ -221,8 +221,18 @@ h1, h2, h3, h4 {
 }
 
 h1 { font-size: clamp(2.5rem, 6vw, 5.5rem); }
-h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+/* min(…, 8vw): auf Handys unter 400 px etwas kleiner, damit lange Wörter in eine Zeile passen */
+h2 { font-size: min(clamp(2rem, 4vw, 3.25rem), 8vw); }
 h3 { font-size: clamp(1.375rem, 2.5vw, 1.875rem); }
+
+/* Zeilenumbrüche in Überschriften:
+   - balance verteilt den Text gleichmäßig auf die Zeilen (kein einzelnes Wort am Ende)
+   - .eigene-zeile setzt den zweiten Satz einer Überschrift immer in eine eigene Zeile
+   - .zusammen verhindert die Trennung am Bindestrich (z. B. AO-SF-Verfahren)
+   Wendungen, die zusammenbleiben sollen, stehen im HTML mit &nbsp;. */
+h1, h2, h3 { text-wrap: balance; }
+.eigene-zeile { display: block; }
+.zusammen { white-space: nowrap; }
 h4 { font-size: 1.125rem; letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--font-body); font-weight: 500; color: var(--amber-deep); }
 
 p {
@@ -466,7 +476,7 @@ a {
 }
 
 /* Desktop: 2-Spalten-Layout mit Bild rechts, Text links, CTAs links unter Text.
-   Mobile: gestapelt — Text → Bild → CTAs (Override im Responsive-Block). */
+   Mobile: gestapelt — Bild (randlos, oben) → Text → CTAs (Override im Responsive-Block). */
 .hero-stack {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -507,7 +517,8 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  /* so bemessen, dass „Ihr Kind ist richtig." bei jeder Breite in eine Zeile passt */
+  font-size: min(clamp(2.25rem, 4.9vw, 4rem), 9vw);
   font-weight: 350;
   line-height: 1.05;
   color: var(--navy-deep);
@@ -518,7 +529,6 @@ a {
 .hero h1 em {
   font-style: italic;
   font-weight: 350;
-  color: var(--amber-deep);
 }
 
 .hero-subtitle {
@@ -593,6 +603,91 @@ a {
   justify-content: center;
   position: relative;
   overflow: hidden;
+}
+
+/* --- Hero-Bildfolge ---
+   Alle Fotos liegen übereinander im selben festen Rahmen; sichtbar ist nur
+   das mit .is-active. Der Wechsel ist ein langsames Überblenden, kein Schieben.
+   Der Rahmen hat ein festes Seitenverhältnis — es springt also nichts. */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+/* Pause-Knopf und Fortschrittspunkte, unten links im Bild */
+.hero-controls {
+  position: absolute;
+  left: 0.875rem;
+  bottom: 0.875rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+  background-color: rgba(245, 239, 230, 0.92);
+  border-radius: 999px;
+}
+
+.hero-controls[hidden] {
+  display: none;
+}
+
+.hero-pause {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--navy-deep);
+  color: var(--sand);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.hero-pause:hover {
+  background-color: var(--navy);
+}
+
+.hero-pause:focus-visible {
+  outline: 2px solid var(--navy-deep);
+  outline-offset: 3px;
+}
+
+.hero-pause .icon-play,
+.hero-pause.is-paused .icon-pause {
+  display: none;
+}
+
+.hero-pause.is-paused .icon-play {
+  display: block;
+}
+
+.hero-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+
+.hero-dots span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background-color: rgba(43, 54, 92, 0.3);
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.hero-dots span.is-active {
+  width: 1rem;
+  background-color: var(--amber);
 }
 
 .placeholder {
@@ -741,7 +836,6 @@ a {
 
 .intro h2 em {
   font-style: italic;
-  color: var(--amber-deep);
   font-weight: 400;
 }
 
@@ -811,7 +905,6 @@ a {
 
 .foerder-header h2 .accent {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .foerder-lead {
@@ -896,7 +989,6 @@ a {
 
 .schultag-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .schultag-header p {
@@ -914,9 +1006,11 @@ a {
 }
 
 .station {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  gap: 0;
+  align-content: start;
 }
 
 .station-image {
@@ -930,18 +1024,30 @@ a {
   padding: 1.5rem;
 }
 
+/* Mit Foto: Bild füllt die Fläche, wie bei .fest-bild */
+.station-image:has(img) {
+  padding: 0;
+  overflow: hidden;
+}
+
 .station-number {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.875rem;
   color: var(--amber);
   letter-spacing: 0.08em;
+  margin-bottom: 0.375rem;
 }
 
 .station h3 {
   font-size: 1.375rem;
   color: var(--navy-deep);
   font-weight: 500;
+  margin-bottom: 0.875rem;
+}
+
+.station .station-image {
+  margin-bottom: 1.25rem;
 }
 
 .station p {
@@ -973,7 +1079,6 @@ a {
 
 .besonderheiten-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .besonderheiten-grid {
@@ -983,14 +1088,13 @@ a {
 }
 
 .feature {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 1.75rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .feature-image {
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 2;
   background-color: var(--sand);
   background-image: linear-gradient(145deg, rgba(63, 77, 122, 0.1), rgba(217, 129, 62, 0.07));
   border-radius: 2px;
@@ -1004,6 +1108,11 @@ a {
   text-transform: uppercase;
   font-weight: 500;
   padding: 0.75rem;
+}
+
+.feature-image:has(img) {
+  padding: 0;
+  overflow: hidden;
 }
 
 .feature-content h3 {
@@ -1043,7 +1152,6 @@ a {
 
 .tafelbilder-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .tafelbilder-lead {
@@ -1221,7 +1329,6 @@ a {
 
 .erster-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .erster-header p {
@@ -1314,7 +1421,6 @@ a {
 
 .anfahrt-content h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .address {
@@ -1451,7 +1557,6 @@ a {
 .page-header h1 em {
   font-style: italic;
   font-weight: 350;
-  color: var(--amber-deep);
 }
 
 .page-lead {
@@ -1480,7 +1585,6 @@ a {
 
 .schritte-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .schritte-header p {
@@ -1553,7 +1657,6 @@ a {
 
 .ansprechpartner-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .ansprechpartner-header p {
@@ -1646,7 +1749,6 @@ a {
 
 .faq-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .faq-header p {
@@ -1731,7 +1833,6 @@ a {
 
 .downloads-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .downloads-list {
@@ -1876,7 +1977,6 @@ a {
 
 .section-header h2 em {
   font-style: italic;
-  color: var(--amber-deep);
 }
 
 .section-header p {
@@ -1970,17 +2070,34 @@ a {
 .tag-station {
   display: grid;
   grid-template-columns: 7rem 18rem 1fr;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "zeit image titel"
+    "zeit image text";
+  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
   align-items: start;
 }
 
 .tag-station-zeit {
+  grid-area: zeit;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1rem;
   color: var(--amber-deep);
   padding-top: 0.5rem;
   letter-spacing: 0.02em;
+}
+
+.tag-station-titel {
+  grid-area: titel;
+}
+
+.tag-station-image {
+  grid-area: image;
+}
+
+.tag-station-content {
+  grid-area: text;
 }
 
 .tag-station-image {
@@ -2001,7 +2118,7 @@ a {
   display: block;
 }
 
-.tag-station-content h3 {
+.tag-station-titel {
   font-size: 1.5rem;
   color: var(--navy-deep);
   font-weight: 450;
@@ -2171,16 +2288,6 @@ a {
   gap: clamp(2rem, 4vw, 3.5rem);
 }
 
-/* Fünfte Karte (Villa Kunterbunt) auf Desktop mittig in der letzten Zeile,
-   damit sie nicht einsam links hängt */
-@media (min-width: 901px) {
-  .firmen-grid > .firma:nth-child(5):last-child {
-    grid-column: 1 / -1;
-    max-width: calc(50% - clamp(1rem, 2vw, 1.75rem));
-    justify-self: center;
-  }
-}
-
 .firma {
   display: flex;
   flex-direction: column;
@@ -2249,7 +2356,6 @@ a {
 
 .next-step h2 em {
   font-style: italic;
-  color: var(--amber-soft);
 }
 
 .next-step p {
@@ -2293,7 +2399,6 @@ a {
 .jahreslauf-header h2 em {
   font-style: italic;
   font-weight: 350;
-  color: var(--amber-deep);
 }
 
 .jahreslauf-header p {
@@ -2368,6 +2473,12 @@ a {
   padding: 0;
 }
 
+/* Sitzt das Motiv nicht in der Bildmitte, rückt der Ausschnitt nach rechts —
+   sonst schneidet der 4:3-Rahmen dort eine Person an. */
+.fest-bild img.ausschnitt-rechts {
+  object-position: right center;
+}
+
 .fest-text h3 {
   font-size: clamp(1.375rem, 2.2vw, 1.75rem);
   font-weight: 500;
@@ -2416,7 +2527,6 @@ a {
 .rueckblick-header h2 em {
   font-style: italic;
   font-weight: 350;
-  color: var(--amber-deep);
 }
 
 .alltag-header p,
@@ -2551,7 +2661,6 @@ a {
 .anfahrt-seite h2 em {
   font-style: italic;
   font-weight: 350;
-  color: var(--amber-deep);
 }
 
 .zustaendig-header p,
@@ -2702,66 +2811,56 @@ a.kontakt-wert:hover {
 
 /* --- Karte (Zwei-Klick-Lösung) --- */
 
-/* Auf der Kontaktseite bringt .karte das Seitenverhältnis selbst mit.
-   Der Container darf hier also nicht zusätzlich 5:4 erzwingen — sonst
-   wird die geladene Karte samt Quellenangabe hineingequetscht.
-   Auf der Startseite bleibt .anfahrt-map unverändert. */
-.anfahrt-seite .anfahrt-map {
+/* Die Karte besteht aus Bild plus Quellenangabe. Sobald sie drin ist,
+   darf der Container das 5:4-Verhältnis nicht zusätzlich erzwingen —
+   das bringt .karte-link selbst mit. Gilt auf Start- und Kontaktseite. */
+.anfahrt-map:has(.karte-link) {
   aspect-ratio: auto;
   background: none;
   display: block;
   overflow: visible;
 }
 
-.karte {
+/* Statisches OpenStreetMap-Bild vom eigenen Server. Erst der Klick
+   führt nach draußen — zum Routenplaner. */
+.karte-link {
+  position: relative;
+  display: block;
   aspect-ratio: 5 / 4;
-  background-color: var(--moss);
-  background-image: linear-gradient(145deg, rgba(63, 77, 122, 0.08), rgba(217, 129, 62, 0.06));
   border-radius: 2px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
-.karte-vorschau {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1.25rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.karte-hinweis {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
-  max-width: 32ch;
-}
-
-.karte-alternative {
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-}
-
-.karte-alternative a {
-  color: var(--navy);
-}
-
-/* Nach dem Laden füllt der Rahmen die Fläche, die Quellenangabe
-   sitzt darunter. */
-.karte-geladen {
-  aspect-ratio: auto;
-  background: none;
-}
-
-.karte-rahmen {
+.karte-link img {
   width: 100%;
-  aspect-ratio: 5 / 4;
-  border: 0;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  border-radius: 2px;
+}
+
+.karte-button {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: none;
+}
+
+/* Der Button auf der Karte bleibt ruhig: keine Bewegung, kein
+   Schatten — nur die Farbe zeigt, dass die Fläche klickbar ist. */
+.karte-link:hover .karte-button,
+.karte-button:hover {
+  background-color: var(--navy-deep);
+  transform: translateX(-50%);
+  box-shadow: none;
+}
+
+.karte-button svg,
+.karte-button:hover svg,
+.karte-link:hover .karte-button svg {
+  transition: none;
+  transform: none;
 }
 
 .karte-quelle {
@@ -2805,6 +2904,87 @@ a.kontakt-wert:hover {
   padding: var(--space-xxl) 0;
 }
 
+/* --- Impressum und Datenschutzerklärung ---
+   Langer Fließtext: schmale Spalte, ruhige Abstände, keine Effekte. */
+.rechtstext {
+  padding: 0 0 var(--space-xl);
+}
+
+.rechtstext .container > * {
+  max-width: 44rem;
+}
+
+.rechtstext h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 400;
+  color: var(--navy-deep);
+  letter-spacing: -0.015em;
+  margin: clamp(2.75rem, 5vw, 3.75rem) 0 1rem;
+}
+
+.rechtstext h2:first-child {
+  margin-top: 0;
+}
+
+.rechtstext h3 {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--navy-deep);
+  margin: 2rem 0 0.625rem;
+}
+
+.rechtstext p,
+.rechtstext li,
+.rechtstext address {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.rechtstext p,
+.rechtstext address {
+  margin-bottom: 1rem;
+}
+
+.rechtstext address {
+  font-style: normal;
+}
+
+.rechtstext ul {
+  margin: 0 0 1rem 1.25rem;
+}
+
+.rechtstext li {
+  margin-bottom: 0.375rem;
+}
+
+.rechtstext a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+/* Kurzfassung oben und der Widerspruchshinweis nach Art. 21 DSGVO
+   sollen auffallen, ohne laut zu sein. */
+.rechtstext-kasten {
+  background-color: var(--sand-deep);
+  border-left: 3px solid var(--amber);
+  padding: 1.5rem 1.75rem;
+  margin: 1.5rem 0 2rem;
+  border-radius: 2px;
+}
+
+.rechtstext-kasten > :last-child {
+  margin-bottom: 0;
+}
+
+.rechtstext-stand {
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
 /* ========== 404-SEITE ==========
    Kein Schockmoment, kein Witz: Wer hier landet, hat sich verlaufen und
    sucht einen Ausweg. Die Spirale aus dem Logo trägt die Seite, die
@@ -2833,7 +3013,6 @@ a.kontakt-wert:hover {
 .fehler-text h1 em {
   font-style: italic;
   font-weight: 400;
-  color: var(--amber-deep);
 }
 
 /* Spirale mit der Zahl in der Mitte */
@@ -2886,7 +3065,6 @@ a.kontakt-wert:hover {
 .fehler-wege-kopf h2 em {
   font-style: italic;
   font-weight: 400;
-  color: var(--amber-deep);
 }
 
 .wege-grid {
@@ -2962,7 +3140,6 @@ a.kontakt-wert:hover {
 .hilfe-text h2 em {
   font-style: italic;
   font-weight: 400;
-  color: var(--amber-soft);
 }
 
 .hilfe-text p {
@@ -3058,14 +3235,29 @@ a.kontakt-wert:hover {
     gap: 3rem;
   }
 
-  /* Mobile-Hero: gestapelt, Bild zwischen Subtitle und CTAs */
+  /* Mobile-Hero: Bild randlos ganz oben, darunter Text und CTAs.
+     So stehen Foto, Claim und Button gemeinsam auf dem ersten Bildschirm. */
+  .hero {
+    padding-top: 0;
+  }
+
   .hero-stack {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "content"
       "visual"
+      "content"
       "ctas";
     gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* Negativer Rand = Innenabstand von .container, damit das Bild bis zum Rand reicht */
+  .hero-stack > .hero-visual {
+    margin: 0 calc(-1 * clamp(2rem, 5vw, 3.5rem));
+  }
+
+  .hero-image {
+    aspect-ratio: 3 / 2;
+    border-radius: 0;
   }
 
   .pillars-grid,
@@ -3102,11 +3294,6 @@ a.kontakt-wert:hover {
     grid-template-columns: 1fr 1fr;
   }
 
-  .feature {
-    grid-template-columns: 90px 1fr;
-    gap: 1.25rem;
-  }
-
   .ansprechpartner-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -3133,11 +3320,21 @@ a.kontakt-wert:hover {
 
   .tag-station {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "zeit"
+      "titel"
+      "image"
+      "text";
     gap: 1rem;
   }
 
   .tag-station-zeit {
     padding-top: 0;
+  }
+
+  .tag-station-titel {
+    margin-bottom: 0;
   }
 
   .therapie-list {
@@ -3292,6 +3489,14 @@ a.kontakt-wert:hover {
 
   .hero-stack > .hero-visual { animation-delay: 0.55s; }
   .hero-stack > .hero-ctas { animation-delay: 0.7s; }
+
+  /* Handy: Das Bild steht oben, erscheint deshalb zuerst und ohne Verschiebung */
+  @media (max-width: 900px) {
+    .hero-stack > .hero-visual {
+      animation-name: fadeIn;
+      animation-delay: 0s;
+    }
+  }
 
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
